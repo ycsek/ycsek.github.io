@@ -1,5 +1,5 @@
-{% if include.publication.accepted_month %}
-  <p>Accepted by <i>{{ include.publication.venue }}</i>, {{ include.publication.accepted_month }}</p>
+{% if include.publication.accepted_month or include.publication.accepted %}
+  <p>Accepted by <i>{{ include.publication.venue }}</i>{% if include.publication.accepted_month %}, {{ include.publication.accepted_month }}{% endif %}</p>
 {% elsif include.publication.category == 'preprints' %}
   <p><i>{{ include.publication.venue }}</i>, {{ include.publication.date | date: "%b %Y" }}</p>
 {% else %}
